@@ -336,7 +336,8 @@
       }
       if (s.remaining <= 0) {
         el.className = "remain full";
-        el.textContent = "満席（当日枠あり）";
+        /* 1歳児・2歳児レースは当日枠なし（当日枠はよちよちレース）＝12/9 ハピスマさん */
+        el.textContent = (id === "issai" || id === "nisai") ? "満席" : "満席（当日枠あり）";
       } else if (s.remaining <= 2) {
         el.className = "remain few";
         el.innerHTML = remainText;
