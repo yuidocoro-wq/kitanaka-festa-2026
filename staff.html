@@ -44,7 +44,10 @@
 .it-no{ color:#FFDD72; font-weight:700; font-size:15px; margin-right:2px; }
 .bd{ display:inline-block; padding:1px 9px; border-radius:999px; font-size:13px; font-weight:700; line-height:1.6; }
 .bd-yet{ background:#5A5449; color:#fff; }
-.bd-came{ background:#2F6B5A; color:#fff; }
+.bd-came{ background:#2FA36B; color:#fff; font-size:15px; padding:2px 12px; }
+.it.is-came{ box-shadow:inset 6px 0 0 #2FA36B; background:#1F3A2C; }
+.it.is-came.is-new{ box-shadow:inset 6px 0 0 #2FA36B; background:#3D2A14; }
+.cnt .came{ display:inline-block; margin-left:8px; padding:0 8px; border-radius:999px; background:#2FA36B; color:#fff; font-weight:700; }
 .bd-pre{ background:#3A362D; color:#E8E2D4; border:1px solid #5A5449; }
 .bd-day{ background:#E8A33D; color:#23211B; }
 .bd-done{ background:#1E5238; color:#E8FFF1; border:1px solid #58C288; }
@@ -63,9 +66,51 @@
 .it-flag{ margin:8px 0 0; padding:8px 10px; border:2px solid #FF8A80; border-radius:10px; background:#4A1F1A; color:#FFECEB; font-size:16px; line-height:1.5; }
 .it-ts{ margin:6px 0 0; font-size:13px; color:#A9A394; }
 .st-foot{ margin:16px 0 30px; font-size:14px; color:#C9C3B4; line-height:1.6; }
+
+/* 12/12 夜 なつきさん「背景が茶色は見えにくい」→ 白地の明るい画面に（ここから下が優先） */
+.staff-light{ background:#FFFFFF; color:#1F1D18; }
+.staff-light h1{ color:#1F1D18; }
+.staff-light h2{ color:#2F6B5A; }
+.staff-light .card{ background:#FFFFFF; border-color:#D8D2C4; color:#1F1D18; }
+.staff-light .muted, .staff-light .small{ color:#5A5449; }
+.staff-light a{ color:#2F6B5A; }
+.staff-light .btn-line{ background:#FFFFFF; color:#1F1D18; border-color:#BDB6A6; }
+.staff-light .staff-only{ background:#FFECEB; color:#8E1B12; border-color:#D9534F; }
+.staff-light .grp-btn{ background:#FFFFFF; color:#1F1D18; border-color:#BDB6A6; }
+.staff-light .grp-btn small{ color:#5A5449; }
+.staff-light .grp-btn.is-on{ background:#2F6B5A; border-color:#2F6B5A; color:#fff; }
+.staff-light .grp-btn.is-on small{ color:#E4EFEA; }
+.staff-light .st-upd{ color:#5A5449; }
+.staff-light .st-sum{ color:#1F1D18; }
+.staff-light .sec{ background:#FFFFFF; border-color:#D8D2C4; }
+.staff-light .sec-h{ background:#F1F6F3; }
+.staff-light .sec.is-day .sec-h{ background:#FFF4E0; }
+.staff-light .sec-h .tm{ color:#2F6B5A; }
+.staff-light .sec-h .nm{ color:#1F1D18; }
+.staff-light .sec-h .cnt{ color:#3A362D; }
+.staff-light .sec-h .cnt b{ color:#1F1D18; }
+.staff-light .sec-none{ color:#5A5449; }
+.staff-light .it{ border-top-color:#D8D2C4; }
+.staff-light .it.is-new{ background:#FFF6D6; box-shadow:inset 6px 0 0 #E8A33D; }
+.staff-light .it.is-came{ background:#E7F6EE; box-shadow:inset 6px 0 0 #2FA36B; }
+.staff-light .it.is-came.is-new{ background:#FFF6D6; box-shadow:inset 6px 0 0 #2FA36B; }
+.staff-light .it-no{ color:#2F6B5A; }
+.staff-light .bd-yet{ background:#ECE8DF; color:#3A362D; }
+.staff-light .bd-came{ background:#1E8A55; color:#fff; }
+.staff-light .bd-pre{ background:#FFFFFF; color:#3A362D; border-color:#BDB6A6; }
+.staff-light .bd-done{ background:#DFF3E7; color:#1E5238; border-color:#58C288; }
+.staff-light .ps .pn{ color:#1F1D18; }
+.staff-light .ps .pa{ color:#B35A00; }
+.staff-light .ps .kana{ color:#5A5449; }
+.staff-light .it-rep{ color:#5A5449; }
+.staff-light .it-memo{ background:#FFF4D6; color:#3A2F1A; border-color:#E8A33D; }
+.staff-light .it-memo b{ color:#8A5A00; }
+.staff-light .it-flag{ background:#FFECEB; color:#8E1B12; border-color:#D9534F; }
+.staff-light .it-ts{ color:#6B6556; }
+.staff-light .st-foot{ color:#5A5449; }
 </style>
 </head>
-<body class="checkin-body">
+<body class="checkin-body staff-light">
 
 <main>
   <div class="wrap">
@@ -300,8 +345,10 @@
 
     var html = (j.sections || []).map(function (s) {
       var unit = s.unit || "人";
-      var cnt = s.extra ? "当日 " + s.reserved + unit
-        : "予約 <b>" + esc(s.reserved) + "</b>／枠 " + esc(s.capacity) + esc(unit) + (s.capacity > 0 && s.reserved >= s.capacity ? '<span class="full">満席</span>' : "");
+      var came = (s.items || []).filter(function (x) { return x.status === "来場ずみ"; }).length;
+      var cnt = (s.extra ? "当日 " + s.reserved + unit
+        : "予約 <b>" + esc(s.reserved) + "</b>／枠 " + esc(s.capacity) + esc(unit) + (s.capacity > 0 && s.reserved >= s.capacity ? '<span class="full">満席</span>' : "")) +
+        ((s.items || []).length ? '<span class="came">来場 ' + came + "／" + (s.items || []).length + "件</span>" : "");
       var h = '<div class="sec' + (s.day ? " is-day" : "") + '"><div class="sec-h">' +
         (s.time ? '<span class="tm">' + esc(s.time) + "</span>" : "") +
         '<span class="nm">' + esc(s.name) + (s.day ? '<span class="daytag">当日枠</span>' : "") + "</span>" +
@@ -309,10 +356,11 @@
       if (!s.items || !s.items.length) return h + '<div class="sec-none">' + (s.day ? "まだ入っていません" : "まだ予約はありません") + "</div></div>";
       s.items.forEach(function (it) {
         var isNew = pend.indexOf(rowKey(s, it)) >= 0;
-        h += '<div class="it' + (isNew ? " is-new" : "") + '">';
+        var isCame = it.status === "来場ずみ";
+        h += '<div class="it' + (isNew ? " is-new" : "") + (isCame ? " is-came" : "") + '">';
         h += '<div class="it-top">' + (isNew ? '<span class="bd bd-new">新規</span>' : "") +
           (it.no ? '<span class="it-no">' + esc(it.no) + "</span>" : "") +
-          '<span class="bd ' + (it.status === "来場ずみ" ? "bd-came" : "bd-yet") + '">' + esc(it.status) + "</span>" +
+          '<span class="bd ' + (isCame ? "bd-came" : "bd-yet") + '">' + (isCame ? "✅ 来場ずみ" : "まだ来場していません") + "</span>" +
           '<span class="bd ' + (it.type === "事前予約" ? "bd-pre" : "bd-day") + '">' + esc(it.type) + "</span>" +
           (it.done ? '<span class="bd bd-done">体験おわり</span>' : "") +
           (it.count > 1 ? '<span class="bd bd-pre">' + esc(it.count) + "人</span>" : "") + "</div>";
