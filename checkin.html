@@ -225,9 +225,12 @@
   });
   syncBoothStaffMode_();
 
-  /* ---------- ① PIN（sessionStorage保持＆POST認証） ---------- */
+  /* ---------- ① PIN（端末に保持＆POST認証） ----------
+     2026-12-12：sessionStorage→localStorage。QRから開くたびに新しいタブになり合言葉を毎回聞かれていたため、
+     1台につき1回入れれば、同じブラウザなら新しいタブでも開く。「ロック画面にもどる」・合言葉エラーで消える */
   function openDesk_(v) {
     PIN = v;
+    try { localStorage.setItem(PIN_STORAGE_KEY, v); } catch (e) { }
     try { sessionStorage.setItem(PIN_STORAGE_KEY, v); } catch (e) { }
     F.$("#pin-area").hidden = true;
     F.$("#desk-area").hidden = false;
@@ -236,6 +239,7 @@
   function backToPinScreen_(errMsg) {
     stopScan();
     PIN = "";
+    try { localStorage.removeItem(PIN_STORAGE_KEY); } catch (e) { }
     try { sessionStorage.removeItem(PIN_STORAGE_KEY); } catch (e) { }
     F.$("#desk-area").hidden = true;
     F.$("#result-card").hidden = true;
@@ -259,9 +263,11 @@
     return true;
   }
 
-  /* すでにこのタブでPIN確認ずみなら、再読み込みしてもすぐ受付画面を開く */
+  /* すでにこの端末でPIN確認ずみなら、新しいタブ・再読み込みでもすぐ受付画面を開く */
   try {
-    var savedPin = sessionStorage.getItem(PIN_STORAGE_KEY) || "";
+    var savedPin = "";
+    try { savedPin = localStorage.getItem(PIN_STORAGE_KEY) || ""; } catch (e2) { }
+    if (!savedPin) savedPin = sessionStorage.getItem(PIN_STORAGE_KEY) || "";
     if (savedPin) {
       F.$("#pin").value = savedPin;
       openDesk_(savedPin);
