@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>担当者用 予約一覧｜北中城村ウェルネススポーツフェスタ2026</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="style.css?v=20261113a">
+<style>
+/* 担当者用 予約一覧（2026-12-12）。受付画面（checkin-body）と同じ暗い画面。ここだけで使う形 */
+.staff-only{ margin:14px 0 0; padding:8px 12px; border:2px solid #FF8A80; border-radius:12px; background:#631712; color:#FFECEB; font-weight:700; font-size:16px; text-align:center; }
+.checkin-body #pin{ letter-spacing:.08em; }
+.st-top{ display:flex; justify-content:space-between; align-items:center; gap:8px; margin:0 0 10px; flex-wrap:wrap; }
+.st-top .btn{ width:auto; min-height:36px; padding:6px 12px; font-size:14px; margin:0; }
+.grp-btns{ display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:8px; }
+.grp-btn{ min-height:68px; padding:8px 8px; border:2px solid #5A5449; border-radius:14px; background:#3A362D; color:#fff; font-family:inherit; font-size:18px; font-weight:700; line-height:1.3; cursor:pointer; text-align:left; word-break:auto-phrase; overflow-wrap:anywhere; min-width:0; }
+.grp-btn small{ display:block; font-size:13px; font-weight:400; color:#C9C3B4; }
+.grp-btn.is-on{ background:#2F6B5A; border-color:#58C288; }
+.grp-btn.is-on small{ color:#E4EFEA; }
+.grp-card.is-compact .grp-btn{ min-height:48px; font-size:15px; padding:6px 8px; }
+.grp-card.is-compact .grp-btn small{ display:none; }
+.st-head{ display:flex; justify-content:space-between; align-items:flex-start; gap:10px; }
+.st-head h2{ margin:0; }
+.st-head .btn{ width:auto; min-height:44px; padding:6px 14px; font-size:16px; margin:0; flex:0 0 auto; }
+.st-upd{ margin:6px 0 0; font-size:14px; color:#C9C3B4; }
+.st-sum{ margin:4px 0 0; font-size:16px; color:#fff; }
+.new-banner{ margin:12px 0 0; padding:12px 14px; border-radius:12px; background:#FFDD72; color:#23211B; font-size:19px; font-weight:700; line-height:1.4; }
+.new-banner button{ display:block; margin-top:8px; min-height:40px; padding:4px 12px; border:2px solid #23211B; border-radius:10px; background:#fff; color:#23211B; font-family:inherit; font-size:15px; font-weight:700; cursor:pointer; }
+.sec{ margin:14px 0 0; border:2px solid #4A463B; border-radius:14px; overflow:hidden; background:#2F2C24; }
+.sec-h{ padding:10px 12px; background:#3A362D; }
+.sec-h .tm{ display:block; font-size:16px; color:#FFDD72; font-weight:700; }
+.sec-h .nm{ display:block; font-size:19px; font-weight:700; line-height:1.35; color:#fff; word-break:auto-phrase; }
+.sec-h .cnt{ display:inline-block; margin-top:4px; font-size:16px; color:#E8E2D4; }
+.sec-h .cnt b{ font-size:20px; color:#fff; }
+.sec-h .full{ display:inline-block; margin-left:6px; padding:0 8px; border-radius:999px; background:#B3281E; color:#fff; font-size:14px; font-weight:700; }
+.sec-h .daytag{ display:inline-block; margin-left:6px; padding:0 8px; border-radius:999px; background:#E8A33D; color:#23211B; font-size:13px; font-weight:700; vertical-align:2px; }
+.sec.is-day .sec-h{ background:#3B3424; }
+.sec-none{ padding:10px 12px; color:#C9C3B4; font-size:16px; }
+.it{ padding:12px 12px 12px; border-top:1px dashed #5A5449; }
+.it:first-of-type{ border-top:0; }
+.it.is-new{ background:#3D2A14; box-shadow:inset 5px 0 0 #FFDD72; }
+.it-top{ display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:0 0 4px; font-size:14px; }
+.it-no{ color:#FFDD72; font-weight:700; font-size:15px; margin-right:2px; }
+.bd{ display:inline-block; padding:1px 9px; border-radius:999px; font-size:13px; font-weight:700; line-height:1.6; }
+.bd-yet{ background:#5A5449; color:#fff; }
+.bd-came{ background:#2F6B5A; color:#fff; }
+.bd-pre{ background:#3A362D; color:#E8E2D4; border:1px solid #5A5449; }
+.bd-day{ background:#E8A33D; color:#23211B; }
+.bd-done{ background:#1E5238; color:#E8FFF1; border:1px solid #58C288; }
+.bd-new{ background:#B3281E; color:#fff; font-size:14px; }
+.ps{ list-style:none; margin:4px 0 0; padding:0; }
+.ps li{ display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 10px; padding:3px 0; }
+.ps .pn{ font-size:23px; font-weight:700; color:#fff; line-height:1.3; }
+.ps .pa{ font-size:21px; font-weight:700; color:#FFDD72; white-space:nowrap; }
+.ps .pk{ display:inline-block; padding:0 9px; border-radius:999px; font-size:14px; font-weight:700; white-space:nowrap; }
+.ps .pk-c{ background:#F5DACD; color:#5B2A1A; }
+.ps .pk-a{ background:#DCE3CF; color:#2E3A1E; }
+.ps .kana{ flex-basis:100%; font-size:14px; color:#C9C3B4; margin-top:-2px; }
+.it-rep{ margin:2px 0 0; font-size:14px; color:#C9C3B4; }
+.it-memo{ margin:8px 0 0; padding:8px 10px; border:2px solid #E8A33D; border-radius:10px; background:#3A2F1A; color:#FFF4D6; font-size:17px; line-height:1.5; word-break:break-word; }
+.it-memo b{ color:#FFDD72; }
+.it-flag{ margin:8px 0 0; padding:8px 10px; border:2px solid #FF8A80; border-radius:10px; background:#4A1F1A; color:#FFECEB; font-size:16px; line-height:1.5; }
+.it-ts{ margin:6px 0 0; font-size:13px; color:#A9A394; }
+.st-foot{ margin:16px 0 30px; font-size:14px; color:#C9C3B4; line-height:1.6; }
+</style>
+</head>
+<body class="checkin-body">
+
+<main>
+  <div class="wrap">
+
+    <p class="staff-only">スタッフ専用・お客様に見せない</p>
+    <h1 style="padding-top:12px;">担当者用 予約一覧</h1>
+
+    <!-- ① 合言葉 -->
+    <section id="pin-area">
+      <div class="card">
+        <h2>合言葉を入れてください</h2>
+        <p class="muted">担当者用の画面です。なつきさんから伝えられた合言葉（10文字以上）を入れてください。受付の合言葉とはちがいます。</p>
+        <div class="field">
+          <label for="pin">合言葉</label>
+          <input type="password" id="pin" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="64">
+        </div>
+        <div id="pin-msg"></div>
+        <button type="button" class="btn btn-main" id="pin-btn">開く</button>
+        <p class="small" id="pin-demo" hidden style="margin:10px 0 0;">テスト表示：合言葉は「test-staff-0000」です（架空の名前が出ます）。</p>
+      </div>
+    </section>
+
+    <!-- ② 担当をえらぶ・一覧 -->
+    <section id="main-area" hidden>
+      <div class="st-top">
+        <span class="small">この端末に合言葉を覚えています</span>
+        <button type="button" class="btn btn-line" id="lock-btn">ロック画面にもどる</button>
+      </div>
+
+      <div class="card grp-card" id="grp-card">
+        <h2 style="margin-top:0;" id="grp-title">担当をえらんでください</h2>
+        <div class="grp-btns" id="grp-btns"></div>
+      </div>
+
+      <div class="card" id="roster-card" hidden>
+        <div class="st-head">
+          <div>
+            <h2 id="r-title"></h2>
+            <p class="st-sum" id="r-sum"></p>
+            <p class="st-upd" id="r-upd"></p>
+          </div>
+          <button type="button" class="btn btn-line" id="reload-btn">更新</button>
+        </div>
+        <div id="new-banner" class="new-banner" hidden></div>
+        <div id="r-msg"></div>
+        <div id="r-list"></div>
+        <p class="st-foot">年齢は12月13日（当日）の数え方です（6歳未満は月齢まで）。レースは「組」、ほかは「人」で数えています。キャンセルは出ません。<br>
+          この画面は12月13日 23:59 で見られなくなります。画面を人に見せたり、写真に撮って送ったりしないでください。</p>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<script src="config.js?v=20261016a"></script>
+<script src="booths.js?v=20261126b"></script>
+<script src="app.js?v=20261126b"></script>
+<script>
+(function () {
+  "use strict";
+  var F = window.Festa, esc = F.esc;
+  var PIN = "";
+  var PIN_KEY = "kitanaka_staff_pin";            /* 受付画面（kitanaka_checkin_pin）とは別 */
+  var GROUP_KEY = "kitanaka_staff_group";
+  var SEEN_KEY = "kitanaka_staff_seen_";         /* + 担当ID：前に見た行 */
+  var NEW_KEY = "kitanaka_staff_new_";           /* + 担当ID：「新規」の印をつけている行（「確認しました」で消す） */
+  var REFRESH_MS = 60 * 1000;
+  var DEMO_PIN = "test-staff-0000";
+
+  /* 担当（受付係 STAFF_GROUPS と同じ ID） */
+  var GROUPS = [
+    { id: "hapisma", no: "01", name: "チームハピスマ", sub: "ハイハイ・よちよち・1歳児・2歳児レース" },
+    { id: "rena", no: "02", name: "RENA", sub: "運動あそび 午前・午後" },
+    { id: "kubatore", no: "03", name: "クバトレ", sub: "大人エクササイズ・コンディショニング・対決あそび" },
+    { id: "ashimomi", no: "04", name: "風と太陽（足もみ）", sub: "足もみ体験" },
+    { id: "yuimaru", no: "05", name: "ゆいまぁる（リラクゼーション整体）", sub: "リラクゼーション整体体験" },
+    { id: "mk2", no: "06", name: "MK2（もとぶ糀の里工房 みら）", sub: "コンディショニング・ストレッチ・キッズ" }
+  ];
+  var current = "";
+  var busy = false;
+  var timer = null;
+
+  F.showDemoBar("テスト表示中です（受付係がまだつながっていないため、架空の名前を出しています）");
+  if (F.isDemo()) F.$("#pin-demo").hidden = false;
+
+  function box(el, kind, text) { el.innerHTML = '<div class="msg msg-' + kind + '">' + esc(text) + "</div>"; }
+  function store(k, v) { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { } }
+  function load(k) { try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } }
+  function loadList(k) { try { var a = JSON.parse(load(k) || "null"); return Array.isArray(a) ? a : null; } catch (e) { return null; } }
+  function group(id) { for (var i = 0; i < GROUPS.length; i++) if (GROUPS[i].id === id) return GROUPS[i]; return null; }
+  function hhmmss(d) { var p = function (n) { return ("0" + n).slice(-2); }; return p(d.getHours()) + ":" + p(d.getMinutes()) + ":" + p(d.getSeconds()); }
+
+  /* ---------- 合言葉 ---------- */
+  function openMain_(v) {
+    PIN = v;
+    store(PIN_KEY, v);
+    F.$("#pin-area").hidden = true;
+    F.$("#main-area").hidden = false;
+    var g = load(GROUP_KEY);
+    if (group(g)) choose(g); else showGroupsOnly_();
+  }
+  function showGroupsOnly_() {
+    current = "";
+    F.$("#roster-card").hidden = true;
+    F.$("#grp-card").classList.remove("is-compact");
+    F.$("#grp-title").textContent = "担当をえらんでください";
+    drawGroupBtns_();
+  }
+  function backToPin_(msg) {
+    PIN = "";
+    store(PIN_KEY, null);
+    if (timer) { clearInterval(timer); timer = null; }
+    F.$("#main-area").hidden = true;
+    F.$("#pin-area").hidden = false;
+    F.$("#pin").value = "";
+    if (msg) box(F.$("#pin-msg"), "err", msg); else F.$("#pin-msg").innerHTML = "";
+  }
+  function authMsg_(code) {
+    if (code === "pin") return "合言葉がちがうようです。もう一度入れてください。（受付の合言葉ではなく、担当者用の合言葉です）";
+    if (code === "locked") return "合言葉のまちがいが続いたため、担当者一覧を少しのあいだ止めています（15分ほどで自動で戻ります）。急ぐときは、なつきさんに連絡してください。";
+    if (code === "setup") return "担当者一覧の準備がまだ終わっていません（合言葉が未設定か短い）。なつきさんに連絡してください。";
+    if (code === "closed") return "担当者用の一覧は 12月13日 23:59 で終了しました。ご協力ありがとうございました。";
+    return "";
+  }
+
+  F.$("#lock-btn").addEventListener("click", function () { backToPin_(""); });
+
+  function tryPin() {
+    var v = F.$("#pin").value.trim();
+    if (!v) { box(F.$("#pin-msg"), "err", "合言葉を入れてください。"); return; }
+    if (F.isDemo()) {
+      if (v !== DEMO_PIN) { box(F.$("#pin-msg"), "err", authMsg_("pin")); return; }
+      F.$("#pin-msg").innerHTML = "";
+      openMain_(v);
+      return;
+    }
+    box(F.$("#pin-msg"), "info", "確認しています…");
+    var g = group(load(GROUP_KEY)) ? load(GROUP_KEY) : GROUPS[0].id;
+    F.postGas({ action: "roster", pin: v, group: g }).then(function (j) {
+      var m = authMsg_(j && j.error);
+      if (m) { box(F.$("#pin-msg"), "err", m); return; }
+      if (!j || j.ok !== true) { box(F.$("#pin-msg"), "err", F.friendlyError(j && j.error)); return; }
+      F.$("#pin-msg").innerHTML = "";
+      openMain_(v);
+    }).catch(function () { box(F.$("#pin-msg"), "err", F.friendlyError("network")); });
+  }
+  F.$("#pin-btn").addEventListener("click", tryPin);
+  F.$("#pin").addEventListener("keydown", function (e) { if (e.key === "Enter") tryPin(); });
+
+  /* ---------- 担当のボタン ---------- */
+  function drawGroupBtns_() {
+    F.$("#grp-btns").innerHTML = GROUPS.map(function (g) {
+      return '<button type="button" class="grp-btn' + (g.id === current ? " is-on" : "") + '" data-g="' + esc(g.id) + '">' +
+        esc(g.no + " " + g.name) + "<small>" + esc(g.sub) + "</small></button>";
+    }).join("");
+  }
+  F.$("#grp-btns").addEventListener("click", function (e) {
+    var b = e.target.closest ? e.target.closest("[data-g]") : null;
+    if (b) choose(b.getAttribute("data-g"));
+  });
+
+  function choose(id) {
+    if (!group(id)) return;
+    current = id;
+    store(GROUP_KEY, id);
+    var g = group(id);
+    F.$("#grp-card").classList.add("is-compact");
+    F.$("#grp-title").textContent = "担当をかえる";
+    drawGroupBtns_();
+    F.$("#roster-card").hidden = false;
+    F.$("#r-title").textContent = g.no + " " + g.name;
+    F.$("#r-sum").textContent = "";
+    F.$("#r-upd").textContent = "読みこんでいます…";
+    F.$("#new-banner").hidden = true;
+    F.$("#r-list").innerHTML = "";
+    F.$("#r-msg").innerHTML = "";
+    refresh();
+    if (timer) clearInterval(timer);
+    timer = setInterval(refresh, REFRESH_MS);
+  }
+  F.$("#reload-btn").addEventListener("click", function () { refresh(); });
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible" && current && PIN) refresh(); });
+
+  /* ---------- 取り直す ---------- */
+  function refresh() {
+    if (!current || !PIN || busy) return;
+    busy = true;
+    var gid = current;
+    var p = F.isDemo() ? demoRoster(gid) : F.postGas({ action: "roster", pin: PIN, group: gid });
+    p.then(function (j) {
+      busy = false;
+      if (gid !== current) return;
+      var m = authMsg_(j && j.error);
+      if (m) { backToPin_(m); return; }
+      if (!j || j.ok !== true) { box(F.$("#r-msg"), "err", F.friendlyError(j && j.error)); return; }
+      F.$("#r-msg").innerHTML = "";
+      draw(gid, j);
+    }).catch(function () {
+      busy = false;
+      if (gid !== current) return;
+      box(F.$("#r-msg"), "err", "通信がうまくいきませんでした。電波のよいところで「更新」を押してください（前に読めた一覧はそのまま出しています）。");
+    });
+  }
+
+  function rowKey(sec, it) { return sec.id + "|" + (it.no || ("手書き:" + ((it.people[0] || {}).name || ""))); }
+
+  /* ---------- 描く ---------- */
+  function draw(gid, j) {
+    var keys = [];
+    (j.sections || []).forEach(function (s) { (s.items || []).forEach(function (it) { keys.push(rowKey(s, it)); }); });
+    var seen = loadList(SEEN_KEY + gid);
+    var pend = loadList(NEW_KEY + gid) || [];
+    if (seen) {   /* 初めて開いたときは印をつけない */
+      keys.forEach(function (k) { if (seen.indexOf(k) < 0 && pend.indexOf(k) < 0) pend.push(k); });
+    }
+    pend = pend.filter(function (k) { return keys.indexOf(k) >= 0; });   /* キャンセルで消えた行の印は消す */
+    store(SEEN_KEY + gid, JSON.stringify(keys));
+    store(NEW_KEY + gid, JSON.stringify(pend));
+
+    var newNos = {};
+    pend.forEach(function (k) { newNos[k.split("|").slice(1).join("|")] = true; });
+    var nNew = Object.keys(newNos).length;
+    var bn = F.$("#new-banner");
+    if (nNew) {
+      bn.innerHTML = "新しい予約が入りました（" + nNew + "件）<button type=\"button\" id=\"new-ok\">確認しました（印を消す）</button>";
+      bn.hidden = false;
+    } else { bn.hidden = true; bn.innerHTML = ""; }
+
+    var t = j.totals || {};
+    F.$("#r-sum").textContent = "予約 " + (t.items || 0) + "件・" + (t.people || 0) + "人";
+    F.$("#r-upd").textContent = "最終更新 " + hhmmss(new Date()) + "（60秒ごとに自動で取り直します）";
+
+    var html = (j.sections || []).map(function (s) {
+      var unit = s.unit || "人";
+      var cnt = s.extra ? "当日 " + s.reserved + unit
+        : "予約 <b>" + esc(s.reserved) + "</b>／枠 " + esc(s.capacity) + esc(unit) + (s.capacity > 0 && s.reserved >= s.capacity ? '<span class="full">満席</span>' : "");
+      var h = '<div class="sec' + (s.day ? " is-day" : "") + '"><div class="sec-h">' +
+        (s.time ? '<span class="tm">' + esc(s.time) + "</span>" : "") +
+        '<span class="nm">' + esc(s.name) + (s.day ? '<span class="daytag">当日枠</span>' : "") + "</span>" +
+        '<span class="cnt">' + cnt + "</span></div>";
+      if (!s.items || !s.items.length) return h + '<div class="sec-none">' + (s.day ? "まだ入っていません" : "まだ予約はありません") + "</div></div>";
+      s.items.forEach(function (it) {
+        var isNew = pend.indexOf(rowKey(s, it)) >= 0;
+        h += '<div class="it' + (isNew ? " is-new" : "") + '">';
+        h += '<div class="it-top">' + (isNew ? '<span class="bd bd-new">新規</span>' : "") +
+          (it.no ? '<span class="it-no">' + esc(it.no) + "</span>" : "") +
+          '<span class="bd ' + (it.status === "来場ずみ" ? "bd-came" : "bd-yet") + '">' + esc(it.status) + "</span>" +
+          '<span class="bd ' + (it.type === "事前予約" ? "bd-pre" : "bd-day") + '">' + esc(it.type) + "</span>" +
+          (it.done ? '<span class="bd bd-done">体験おわり</span>' : "") +
+          (it.count > 1 ? '<span class="bd bd-pre">' + esc(it.count) + "人</span>" : "") + "</div>";
+        h += '<ul class="ps">' + (it.people || []).map(function (p) {
+          return "<li><span class=\"pn\">" + esc(p.name || "（名前なし）") + "</span>" +
+            (p.age ? '<span class="pa">' + esc(p.age) + "</span>" : "") +
+            (p.kind ? '<span class="pk ' + (p.kind === "子ども" ? "pk-c" : "pk-a") + '">' + esc(p.kind) + "</span>" : "") +
+            (p.kana ? '<span class="kana">' + esc(p.kana) + "</span>" : "") + "</li>";
+        }).join("") + "</ul>";
+        if (it.rep) h += '<p class="it-rep">申込：' + esc(it.rep) + "</p>";
+        if (it.memo) h += '<div class="it-memo"><b>メモ</b>　' + esc(it.memo) + "</div>";
+        (it.flags || []).forEach(function (f) { h += '<div class="it-flag">確認：' + esc(f) + "</div>"; });
+        if (it.ts) h += '<p class="it-ts">登録 ' + esc(it.ts) + "</p>";
+        h += "</div>";
+      });
+      return h + "</div>";
+    }).join("");
+    F.$("#r-list").innerHTML = html;
+  }
+
+  F.$("#new-banner").addEventListener("click", function (e) {
+    if (!e.target || e.target.id !== "new-ok" || !current) return;
+    store(NEW_KEY + current, JSON.stringify([]));
+    F.$("#new-banner").hidden = true;
+    F.$$(".it.is-new").forEach(function (el) { el.classList.remove("is-new"); var b = el.querySelector(".bd-new"); if (b) b.parentNode.removeChild(b); });
+  });
+
+  /* ---------- テスト表示（gasUrl が空のとき）：架空の名前だけ。2回目の取り直しから1件ふえる ---------- */
+  var demoCount = {};
+  function demoRoster(gid) {
+    demoCount[gid] = (demoCount[gid] || 0) + 1;
+    var g = group(gid);
+    var it = function (no, people, o) {
+      return Object.assign({ no: no, status: "予約", type: "事前予約", memo: "", flags: [], ts: "11/2 21:03", done: false, people: people }, o || {});
+    };
+    var P = function (name, age, kind, kana) { var o = { name: name, age: age, kind: kind }; if (kana) o.kana = kana; return o; };
+    var a = it("KF-9001", [P("テスト そら", "0歳10か月", "子ども")], { rep: "テスト はなこ", memo: "人見知りなので、はじめはママのそばで様子を見ます" });
+    var b = it("KF-9002", [P("テスト ゆい", "1歳3か月", "子ども"), P("テスト けん", "1歳3か月", "子ども")], { status: "来場ずみ", rep: "テスト みか" });
+    var c = it("KF-9003", [P("テスト たろう", "38歳", "大人", "てすと たろう")], { flags: ["大人だけ登録（お子さんにチェックなし）。走るお子さんを受付で確認"] });
+    var d = it("KF-9010", [P("テスト あおい", "6歳（年長）", "子ども")], { type: "当日", status: "来場ずみ", rep: "テスト さくら", ts: "12/13 10:24" });
+    var secs = [
+      { id: "demo_1", name: (g ? g.sub.split("・")[0] : "体験") + "（テスト）", time: "10:00〜10:30", capacity: 12, unit: "人", reserved: 4, items: [a, b, c] },
+      { id: "demo_2", name: "当日枠（テスト）", time: "10:30〜10:40", capacity: 1, unit: "人", reserved: 0, day: true, items: [] }
+    ];
+    if (demoCount[gid] >= 2) { secs[0].items.push(d); secs[0].reserved = 5; }
+    var n = 0, m = 0; secs.forEach(function (s) { s.items.forEach(function (x) { m++; n += x.people.length; }); });
+    return new Promise(function (res) {
+      setTimeout(function () { res({ ok: true, version: "テスト", group: g, sections: secs, totals: { people: n, items: m } }); }, 150);
+    });
+  }
+
+  /* ---------- 開いたとき：この端末に合言葉があれば、そのまま開く ---------- */
+  var saved = load(PIN_KEY);
+  if (saved && (!F.isDemo() || saved === DEMO_PIN)) { F.$("#pin").value = ""; openMain_(saved); }
+})();
+</script>
+</body>
+</html>
