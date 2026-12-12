@@ -319,6 +319,12 @@
 
   /* ---------- 描く ---------- */
   function draw(gid, j) {
+    /* 12/12 夜 なつきさん：ブースの当日予約は当日手書きで受けるので、当日枠・当日の手書き分・時間の記録なしの当日分は出さない */
+    j.sections = (j.sections || []).filter(function (s) { return !s.day && !s.extra; }).map(function (s) {
+      var o = Object.assign({}, s);
+      o.items = (s.items || []).filter(function (it) { return String(it.type || "").indexOf("手書き") < 0; });
+      return o;
+    });
     var keys = [];
     (j.sections || []).forEach(function (s) { (s.items || []).forEach(function (it) { keys.push(rowKey(s, it)); }); });
     var seen = loadList(SEEN_KEY + gid);
@@ -340,7 +346,9 @@
     } else { bn.hidden = true; bn.innerHTML = ""; }
 
     var t = j.totals || {};
-    F.$("#r-sum").textContent = "予約 " + (t.items || 0) + "件・" + (t.people || 0) + "人";
+    var nItems = 0, nPeople = 0;
+    j.sections.forEach(function (s) { (s.items || []).forEach(function (it) { nItems++; nPeople += (it.people || []).length; }); });
+    F.$("#r-sum").textContent = "予約 " + nItems + "件・" + nPeople + "人";
     F.$("#r-upd").textContent = "最終更新 " + hhmmss(new Date()) + "（60秒ごとに自動で取り直します）";
 
     var html = (j.sections || []).map(function (s) {
